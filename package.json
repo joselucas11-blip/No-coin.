@@ -1,0 +1,14 @@
+
+{
+  "name": "fuga-3d",
+  "version": "1.0.0",
+  "description": "Backend do jogo FUGA 3D",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "cors": "^2.8.5"
+  }
+}
