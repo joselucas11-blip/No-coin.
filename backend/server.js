@@ -8,21 +8,20 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const ranking = [];
-const mensagens = [];
+// A pasta do jogo está na raiz do repositório
+const gameFolder = path.join(__dirname, "..");
 
-// Caminho correto da pasta do jogo
-const gameFolder = path.join(__dirname, "..", "no-coin");
-
-// Página principal do jogo
+// Página principal
 app.get("/", (req, res) => {
   res.sendFile(path.join(gameFolder, "index.html"));
 });
 
-// Arquivos CSS, JavaScript e outros arquivos do jogo
+// Arquivos do jogo: CSS, JavaScript e imagens
 app.use(express.static(gameFolder));
 
 // RANKING
+const ranking = [];
+
 app.get("/api/ranking", (req, res) => {
   res.json(ranking);
 });
@@ -36,9 +35,7 @@ app.post("/api/ranking", (req, res) => {
     typeof pontos !== "number" ||
     !Number.isFinite(pontos)
   ) {
-    return res.status(400).json({
-      erro: "Dados inválidos"
-    });
+    return res.status(400).json({ erro: "Dados inválidos" });
   }
 
   ranking.push({
@@ -49,13 +46,12 @@ app.post("/api/ranking", (req, res) => {
   ranking.sort((a, b) => b.pontos - a.pontos);
   ranking.splice(20);
 
-  res.json({
-    sucesso: true,
-    ranking
-  });
+  res.json({ sucesso: true, ranking });
 });
 
 // CHAT
+const mensagens = [];
+
 app.get("/api/chat", (req, res) => {
   res.json(mensagens);
 });
@@ -69,9 +65,7 @@ app.post("/api/chat", (req, res) => {
     !nome.trim() ||
     !mensagem.trim()
   ) {
-    return res.status(400).json({
-      erro: "Mensagem inválida"
-    });
+    return res.status(400).json({ erro: "Mensagem inválida" });
   }
 
   mensagens.push({
@@ -82,9 +76,7 @@ app.post("/api/chat", (req, res) => {
 
   mensagens.splice(0, Math.max(0, mensagens.length - 100));
 
-  res.json({
-    sucesso: true
-  });
+  res.json({ sucesso: true });
 });
 
 // INICIAR SERVIDOR
